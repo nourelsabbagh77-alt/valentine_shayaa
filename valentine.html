@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Shayaa</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  background: #fff6f9;
+  font-family: 'Playfair Display', serif;
+  color: #3b2b2b;
+  overflow-x: hidden;
+}
+
+.page {
+  max-width: 800px;
+  margin: auto;
+  padding: 30px 20px 80px;
+  position: relative;
+  background: #ffffffee;
+}
+
+/* Floral sides */
+.page::before,
+.page::after {
+  content: "🌸🌷🌹🌺🌸🌷🌹🌺";
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  width: 40px;
+  writing-mode: vertical-rl;
+  text-align: center;
+  font-size: 26px;
+  opacity: 0.6;
+}
+
+.page::before { left: 5px; }
+.page::after { right: 5px; }
+
+/* Title */
+h1 {
+  text-align: center;
+  font-family: 'Dancing Script', cursive;
+  font-size: 2.9rem;
+  margin-bottom: 25px;
+  color: #a03a5a;
+}
+
+/* Photo */
+.photo {
+  width: 100%;
+  max-width: 420px;
+  display: block;
+  margin: 0 auto 30px;
+  border-radius: 12px;
+}
+
+/* Text */
+p {
+  font-size: 1.15rem;
+  line-height: 1.9;
+  margin-bottom: 20px;
+}
+
+/* Question */
+.question {
+  margin-top: 50px;
+  text-align: center;
+  font-size: 2.6rem;
+  font-weight: bold;
+  color: #e6399b;
+  font-family: 'Dancing Script', cursive;
+}
+
+/* Buttons */
+.buttons {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  margin-top: 30px;
+}
+
+button {
+  padding: 15px 38px;
+  font-size: 1.3rem;
+  border: none;
+  border-radius: 35px;
+  cursor: pointer;
+  background: linear-gradient(135deg, #ff7eb3, #ff758c);
+  color: white;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+/* Heart / fireworks effect */
+.effect {
+  position: fixed;
+  bottom: 0;
+  font-size: 24px;
+  animation: floatUp 4s linear forwards;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0) scale(1); opacity: 1; }
+  100% { transform: translateY(-100vh) scale(1.6); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+<div class="page">
+
+  <h1>Shayaa, my love</h1>
+
+  <img 
+    src="ABE8BF99-DA94-4F43-BB13-52D5C07159B9.jpeg" 
+    alt="Us"
+    class="photo"
+  >
+
+  <p>
+    From the moment you became part of my life, everything quietly began to change.
+    You didn’t just walk into my world — you reshaped it, softened its edges,
+    and filled it with warmth I didn’t even know I was missing.
+  </p>
+
+  <p>
+    You made me better without ever asking me to change who I am.
+    You gave meaning to ordinary days and turned simple moments into memories
+    I hold close to my heart.
+  </p>
+
+  <p>
+    When you’re not around, everything feels strangely empty.
+    The world keeps moving, but something important is missing —
+    your laugh, your presence, the comfort of knowing you’re there.
+  </p>
+
+  <p>
+    As we stand on the edge of a new chapter, getting ready to build a life together,
+    I feel nothing but gratitude and certainty.
+    I want every morning, every challenge, every quiet night,
+    and every beautiful future moment — with you.
+  </p>
+
+  <p>
+    You are my home, my heart, and my forever.
+  </p>
+
+  <div class="question">
+    Would you be my Valentines?
+  </div>
+
+  <div class="buttons">
+    <button onclick="celebrate()">Yes</button>
+    <button onclick="celebrate()">Yes</button>
+  </div>
+
+</div>
+
+<script>
+function celebrate() {
+  const symbols = ["❤️", "💖", "💘", "✨", "🎆"];
+  for (let i = 0; i < 25; i++) {
+    const el = document.createElement("div");
+    el.className = "effect";
+    el.innerHTML = symbols[Math.floor(Math.random() * symbols.length)];
+    el.style.left = Math.random() * 100 + "vw";
+    el.style.animationDuration = (3 + Math.random() * 2) + "s";
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 5000);
+  }
+}
+</script>
+
+</body>
+</html>
